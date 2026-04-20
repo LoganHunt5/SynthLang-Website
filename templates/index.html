@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>FastAPI + HTMX</title>
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+    <link rel="stylesheet" href="static/css/index.css">
+  </head>
+  <body>
+    <div class="header-container">
+      <div class="header">
+        <a class="brand" href="{{ url_for('serve_home')}}">
+          <h1>Header Title</h1>
+        </a>
+        <div class="header-nav">
+          <ul class="">
+            <li class="nav-item"><a class="" href="">Test</a></li>
+            <li class="nav-item"><a class="" href="">Test</a></li>
+            <li class="nav-item"><a class="" href="">Test</a></li>
+            <li class="nav-item"><a class="" href="">Test</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="main-container">
+
+      <div>
+        <label>Language</label>
+        <select name="language" hx-get="/language" hx-target="#model">
+          <option value="select">Select a Language</option>
+          <option value="english">English</option>
+          <option value="spanish">Spanish</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Model</label>
+        <select id="model" name="model">
+          <option value="">Select a language first</option>
+        </select>
+      </div>
+    </div>
+  </body>
+</html>
