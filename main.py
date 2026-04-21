@@ -5,10 +5,16 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from fastapi.encoders import jsonable_encoder
 
+
 #others imports
 from uuid import uuid4
 from typing import Annotated, Union
+from pydantic import BaseModel, Field
 
+class Generation(BaseModel):
+    language: str = Field(min_length=1)
+    model: str = Field(min_length=1)
+    prompt: str = Field(min_length=1)
 app = FastAPI()
 
 app.mount("/static", StaticFiles(directory="static"), name="static")
@@ -35,11 +41,16 @@ async def serve_home(request: Request):
 async def get_models(request: Request, language: str):
     models = MODELS_BY_LANGUAGE.get(language.lower(), [])
 
-    print("here")
     return templates.TemplateResponse(
         "partials/model.html",
         {"request": request, "models":models}
     )
+
+@app.post("/generate")
+async def handle_submit_form(generation: Annotated[Generation, Form()]):
+    text = generation.prompt
+    print(generation.language, " ", generation.model, " ", generation.prompt)
+    return generation
 
 
 if __name__ == "__main__":

@@ -6,38 +6,29 @@
     <link rel="stylesheet" href="static/css/index.css">
   </head>
   <body>
-    <div class="header-container">
-      <div class="header">
-        <a class="brand" href="{{ url_for('serve_home')}}">
-          <h1>Header Title</h1>
-        </a>
-        <div class="header-nav">
-          <ul class="">
-            <li class="nav-item"><a class="" href="">Test</a></li>
-            <li class="nav-item"><a class="" href="">Test</a></li>
-            <li class="nav-item"><a class="" href="">Test</a></li>
-            <li class="nav-item"><a class="" href="">Test</a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
+    {%include 'partials/header.html'%}
     <div class="main-container">
+      <form class="submit-form" hx-post="/generate" hx-target="#gdata">
+        <input type="text" name="prompt" placeholder="Input Text Here"></input>
+        <div>
+          <label>Language</label>
+          <select name="language" hx-get="/language" hx-target="#model">
+            <option value="select">Select a Language</option>
+            <option value="english">English</option>
+            <option value="spanish">Spanish</option>
+          </select>
+        </div>
 
-      <div>
-        <label>Language</label>
-        <select name="language" hx-get="/language" hx-target="#model">
-          <option value="select">Select a Language</option>
-          <option value="english">English</option>
-          <option value="spanish">Spanish</option>
-        </select>
-      </div>
-
-      <div>
-        <label>Model</label>
-        <select id="model" name="model">
-          <option value="">Select a language first</option>
-        </select>
-      </div>
+        <div>
+          <label>Model</label>
+          <select id="model" name="model">
+            <option value="">Select a language first</option>
+          </select>
+        </div>
+        <button type="submit">Generate</button>
+      </form>
+      <div id="gdata"></div>
     </div>
+    {%include 'partials/footer.html'%}
   </body>
 </html>
