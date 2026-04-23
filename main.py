@@ -1,11 +1,13 @@
 #imports 
 from fastapi import FastAPI, Request, Header, Form
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from fastapi.encoders import jsonable_encoder
+from TTS.api import TTS
 
-
+import os
+import uuid
 #others imports
 from uuid import uuid4
 from typing import Annotated, Union
@@ -18,6 +20,8 @@ class Generation(BaseModel):
 app = FastAPI()
 
 app.mount("/static", StaticFiles(directory="static"), name="static")
+tts = TTS("tts_models/en/ljspeech/vits")
+
 
 #data structures
 MODELS_BY_LANGUAGE = {
@@ -47,10 +51,17 @@ async def get_models(request: Request, language: str):
     )
 
 @app.post("/generate")
-async def handle_submit_form(generation: Annotated[Generation, Form()]):
-    text = generation.prompt
-    print(generation.language, " ", generation.model, " ", generation.prompt)
-    return generation
+async def handle_submit_form(request:Request, generation: Annotated[Generation, Form()]):
+    filename = f"{uuid.uuid4()}.wav"
+    filepath = f"static/audio/{filename}"
+
+    tts.tts_to_file(text=generation.prompt, file_path=filepath)
+
+    # Return audio file
+    return templates.TemplateResponse(
+        "partials/audio-player.html",
+        {"request": request, "audio_url": f"/static/audio/{filename}"}
+    )
 
 
 if __name__ == "__main__":

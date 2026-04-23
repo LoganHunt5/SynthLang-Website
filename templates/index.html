@@ -8,7 +8,7 @@
   <body>
     {%include 'partials/header.html'%}
     <div class="main-container">
-      <form class="submit-form" hx-post="/generate" hx-target="#gdata">
+      <form class="submit-form" hx-post="/generate" hx-target="#player-container">
         <input type="text" name="prompt" placeholder="Input Text Here"></input>
         <div>
           <label>Language</label>
@@ -27,7 +27,8 @@
         </div>
         <button type="submit">Generate</button>
       </form>
-      <div id="gdata"></div>
+      <div id="player-container">
+      </div>
     </div>
     {%include 'partials/footer.html'%}
   </body>
