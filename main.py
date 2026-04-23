@@ -4,10 +4,11 @@ from fastapi.responses import HTMLResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from fastapi.encoders import jsonable_encoder
+import torch
 from TTS.api import TTS
-
-import os
 import uuid
+
+
 #others imports
 from uuid import uuid4
 from typing import Annotated, Union
